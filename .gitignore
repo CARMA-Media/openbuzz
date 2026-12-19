@@ -1,0 +1,6 @@
+/target
+/gen/schemas
+/testdaten
+.DS_Store
+# notes for the agent, local only
+/docs/uebergabe.md

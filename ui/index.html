@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>openbuzz</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main id="buchen" hidden>
+    <header id="laufend"></header>
+    <p id="fehler" role="alert" hidden></p>
+    <div id="liste-titel" hidden>
+      <button id="zurueck" type="button" aria-label="Zurück">‹</button>
+      <span></span>
+    </div>
+    <input id="filter" type="search" placeholder="Auftrag suchen" autocomplete="off" aria-label="Auftrag suchen">
+    <ul id="liste" role="listbox" aria-label="Aufträge"></ul>
+    <footer>
+      <span id="stand"></span>
+      <button id="kommen-gehen" type="button"></button>
+      <button id="pause" type="button"></button>
+    </footer>
+  </main>
+
+  <form id="einrichten" hidden>
+    <h1>Einstellungen</h1>
+    <h2>Verbindung zu Soll</h2>
+    <label>Adresse von Soll
+      <input id="server" type="url" placeholder="https://soll.example.org" required>
+    </label>
+    <label>Zugang zur API
+      <input id="token" type="password" placeholder="soll_…">
+    </label>
+    <p class="hinweis" id="token-hinweis"></p>
+    <h2>Buzzer</h2>
+    <label>Fenster bleibt nach dem Loslassen offen (s)
+      <input id="nachlauf" type="number" min="0.5" max="10" step="0.5" required>
+    </label>
+    <label>Langer Druck ab (s)
+      <input id="lang" type="number" min="0.5" max="3" step="0.1" required>
+    </label>
+    <label>Doppeldruck: Pause zwischen den Drücken höchstens (ms)
+      <input id="doppel" type="number" min="150" max="800" step="50" required>
+    </label>
+    <label class="haken"><input id="umkehren" type="checkbox"> Drehrichtung umkehren</label>
+    <h2>Fenster</h2>
+    <label>Tastenkürzel zum Öffnen
+      <input id="kuerzel" type="text" placeholder="Ctrl+Alt+B" autocomplete="off" spellcheck="false">
+    </label>
+    <p class="hinweis">Zum Beispiel Ctrl+Alt+B oder Cmd+Shift+O; leer für keines.</p>
+    <button id="standard" type="button">Standardwerte</button>
+    <p id="einrichten-fehler" role="alert" hidden></p>
+    <div class="knoepfe">
+      <button id="abbrechen" type="button" hidden>Abbrechen</button>
+      <button type="submit">Speichern</button>
+    </div>
+  </form>
+</body>
+</html>
